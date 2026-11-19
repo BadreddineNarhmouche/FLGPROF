@@ -1,0 +1,61 @@
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<app-site-header />
+
+<main id="contenu">
+  <section class="catalogue-hero" aria-labelledby="catalogue-title">
+    <div class="container">
+      <p class="eyebrow">CATALOGUE FLG PRO FILTER</p>
+      <h1 id="catalogue-title">Trouvez la bonne<br><em>référence filtre.</em></h1>
+      <p>Recherchez par référence FLG, OEM ou équivalence fabricant. Les produits sont organisés par famille de filtration.</p>
+      <label class="catalogue-search" for="catalogue-search"><span aria-hidden="true">⌕</span><span class="sr-only">Rechercher dans le catalogue</span><input id="catalogue-search" type="search" [value]="recherche()" (input)="mettreAJourRecherche($event)" placeholder="Ex. 1500A098, LX 2834, Mann…"></label>
+    </div>
+  </section>
+
+  <section class="catalogue-body">
+    <div class="container">
+      <div class="catalogue-heading">
+        <div><p class="eyebrow">NOS GAMMES</p><h2>Le catalogue de filtration.</h2></div>
+        <p>OEM est affiché séparément afin de préserver clairement l’origine de chaque référence.</p>
+      </div>
+
+      <div class="family-tabs" role="group" aria-label="Filtrer par famille">
+        <button type="button" [class.active]="familleActive() === 'tous'" (click)="choisirFamille('tous')">Toutes les références</button>
+        @for (famille of familles; track famille.code) {
+          <button type="button" [class.active]="familleActive() === famille.code" (click)="choisirFamille(famille.code)"><strong>{{ famille.nom }}</strong><small>{{ famille.description }}</small></button>
+        }
+      </div>
+
+      <div class="result-summary" aria-live="polite">
+        @if (chargement()) { Chargement du catalogue… }
+        @else { {{ resultats().length }} référence{{ resultats().length > 1 ? 's' : '' }} trouvée{{ resultats().length > 1 ? 's' : '' }} }
+      </div>
+
+      @if (erreur()) {
+        <p class="catalogue-error">Le catalogue ne peut pas être chargé pour le moment. Merci de réessayer.</p>
+      } @else if (!chargement() && resultats().length === 0) {
+        <div class="empty-state"><h3>Aucune référence trouvée.</h3><p>Essayez une référence OEM, FLG ou une autre équivalence fabricant.</p><button type="button" (click)="effacerRecherche()">Effacer la recherche</button></div>
+      } @else {
+        <div class="product-grid">
+          @for (produit of resultats(); track produit.referenceCasak) {
+            <article class="product-card">
+              <div class="product-top"><span class="family-tag">{{ nomFamille(produit.famille) }}</span><span class="flg-mark">FLG PRO FILTER</span></div>
+              <h3>{{ produit.referenceCasak }}</h3>
+              <p class="designation">{{ produit.designation }}</p>
+              <dl>
+                <div><dt>Référence OEM</dt><dd>{{ produit.oem.length ? produit.oem.join(' · ') : 'Non renseignée' }}</dd></div>
+                @if (equivalencesHorsOem(produit).length) {
+                  <div><dt>Équivalences</dt><dd>@for (equivalence of equivalencesHorsOem(produit); track equivalence.marque + equivalence.reference) { <span><b>{{ equivalence.marque }}</b> {{ equivalence.reference }}</span> }</dd></div>
+                }
+                @if (produit.applications) { <div><dt>Applications</dt><dd>{{ produit.applications }}</dd></div> }
+              </dl>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="catalogue-cta"><div class="container"><div><p class="eyebrow light">BESOIN D’UNE CONFIRMATION ?</p><h2>Notre équipe vous aide à identifier la bonne référence.</h2></div><a routerLink="/contact">Contacter CASAK AUTO <span aria-hidden="true">→</span></a></div></section>
+</main>
+
+<footer class="page-footer"><div class="container"><span>© 2026 CASAK AUTO · FLG PRO FILTER</span><a routerLink="/">Retour à l’accueil</a></div></footer>

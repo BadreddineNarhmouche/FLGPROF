@@ -1,0 +1,20 @@
+# Java / Maven
+backend/target/
+*.class
+
+# Angular / Node.js
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+# Environnements et éditeurs
+.env
+.env.local
+.idea/
+.vscode/
+*.iml
+
+# Système
+.DS_Store
+Thumbs.db
