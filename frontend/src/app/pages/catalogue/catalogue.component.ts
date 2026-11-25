@@ -17,6 +17,7 @@ interface ProduitCatalogue {
   famille: FamilleCode;
   designation: string;
   oem: string[];
+  images: string[];
   equivalences: Equivalence[];
   applications: string;
 }
@@ -26,6 +27,7 @@ interface ProduitCatalogueBrut {
   famille: FamilleCode;
   designation: string;
   oem?: unknown;
+  images?: unknown;
   equivalences?: unknown;
   applications?: string;
 }
@@ -118,6 +120,7 @@ export class CatalogueComponent {
       famille: produit.famille,
       designation: produit.designation,
       oem: this.normaliserListeTexte(produit.oem),
+      images: this.normaliserListeTexte(produit.images),
       equivalences: this.normaliserEquivalences(produit.equivalences),
       applications: produit.applications ?? ''
     };

@@ -12,18 +12,19 @@ L'étape 1 met en place le dépôt, la base PostgreSQL et les conventions de con
 - Java 21 et Maven 3.9+ (pour le backend, aux étapes suivantes)
 - Node.js LTS et npm (pour le frontend, à partir de l'étape 5)
 
-## Démarrage de PostgreSQL
+## Démarrage de PostgreSQL et de l'API
 
 1. Copiez `.env.example` vers `.env`.
 2. Remplacez au minimum `POSTGRES_PASSWORD` par un mot de passe local robuste.
-3. Lancez la base :
+3. Dans `.env`, renseignez `SMTP_PASSWORD` avec un mot de passe d'application Gmail de `casakauto1@gmail.com`.
+4. Lancez la base et l'API :
 
 ```bash
-docker compose up -d postgres
+docker compose up --build -d
 docker compose ps
 ```
 
-La base est disponible par défaut sur `localhost:5432`, avec le nom `casak_auto` et l'utilisateur `casak_auto`. Les données persistent dans le volume Docker `casak-auto-postgres-data`.
+La base est disponible par défaut sur `localhost:5432`, avec le nom `casak_auto` et l'utilisateur `casak_auto`. L'API de contact est disponible sur `http://localhost:8080/casak-auto-api/api/contact`. Les données persistent dans le volume Docker `casak-auto-postgres-data`.
 
 Pour arrêter le conteneur sans supprimer les données :
 

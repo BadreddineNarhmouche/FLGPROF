@@ -6,7 +6,7 @@
     <div class="container">
       <p class="eyebrow">CATALOGUE FLG PRO FILTER</p>
       <h1 id="catalogue-title">Trouvez la bonne<br><em>référence filtre.</em></h1>
-      <p>Recherchez par référence FLG, OEM ou équivalence fabricant. Les produits sont organisés par famille de filtration.</p>
+      <p>Recherchez par référence Misfat, OEM ou équivalence fabricant. Les produits sont organisés par famille de filtration.</p>
       <label class="catalogue-search" for="catalogue-search"><span aria-hidden="true">⌕</span><span class="sr-only">Rechercher dans le catalogue</span><input id="catalogue-search" type="search" [value]="recherche()" (input)="mettreAJourRecherche($event)" placeholder="Ex. 1500A098, LX 2834, Mann…"></label>
     </div>
   </section>
@@ -15,7 +15,7 @@
     <div class="container">
       <div class="catalogue-heading">
         <div><p class="eyebrow">NOS GAMMES</p><h2>Le catalogue de filtration.</h2></div>
-        <p>OEM est affiché séparément afin de préserver clairement l’origine de chaque référence.</p>
+        
       </div>
 
       <div class="family-tabs" role="group" aria-label="Filtrer par famille">
@@ -39,6 +39,10 @@
           @for (produit of resultats(); track produit.referenceCasak) {
             <article class="product-card">
               <div class="product-top"><span class="family-tag">{{ nomFamille(produit.famille) }}</span><span class="flg-mark">FLG PRO FILTER</span></div>
+              <div class="product-image">
+                @if (produit.images.length) { <img [src]="produit.images[0]" [alt]="'Filtre FLG ' + produit.referenceCasak" loading="lazy"> }
+                @else { <span aria-hidden="true">FLG</span> }
+              </div>
               <h3>{{ produit.referenceCasak }}</h3>
               <p class="designation">{{ produit.designation }}</p>
               <dl>

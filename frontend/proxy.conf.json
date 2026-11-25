@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "http://localhost:8080/casak-auto-api",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

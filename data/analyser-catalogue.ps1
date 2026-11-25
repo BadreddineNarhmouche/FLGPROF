@@ -2,13 +2,21 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$Source,
     [string]$Output,
-    [string]$JsonOutput
+    [string]$JsonOutput,
+    [string]$ImagesMapping
 )
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $archive = [System.IO.Compression.ZipFile]::OpenRead($Source)
 try {
+    $imagesByReference = @{}
+    if ($ImagesMapping -and (Test-Path -LiteralPath $ImagesMapping)) {
+        $imageRows = Get-Content -Raw -LiteralPath $ImagesMapping | ConvertFrom-Json
+        foreach ($imageRow in @($imageRows)) {
+            $imagesByReference[[string]$imageRow.referenceCasak] = [string[]]@($imageRow.images)
+        }
+    }
     function Read-OpenXmlEntry([string]$entryName) {
         $entry = $archive.GetEntry($entryName)
         if ($null -eq $entry) { throw "Entrée OpenXML absente : $entryName" }
@@ -122,6 +130,7 @@ try {
                 'air' { 'air' }; 'huile' { 'huile' }; 'gasoil' { 'gasoil' }; 'habitacle' { 'habitacle' }; default { 'a_confirmer' }
             }
             $oem = @($product.equivalences | Where-Object { $_.marque -eq 'OEM' } | ForEach-Object { $_.reference }) -join ' | '
+            $productImages = if ($imagesByReference.ContainsKey($product.reference)) { $imagesByReference[$product.reference] } else { [string[]]@() }
             [pscustomobject]@{
                 reference_casak = $product.reference
                 famille_code = $familyLabel
@@ -129,7 +138,7 @@ try {
                 dimensions = ''
                 description = "Référence FLG $($product.reference), compatible selon les applications documentées."
                 caracteristiques_json = '{}'
-                images_json = '[]'
+                images_json = if ($productImages.Count) { ConvertTo-Json -InputObject $productImages -Compress } else { '[]' }
                 segment = 'auto'
                 actif = 'true'
                 references_oem = $oem
@@ -145,6 +154,8 @@ try {
                 $oemReferences = [string[]]@($_.references_oem -split ' \\| ' | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
                 $equivalencesJson = $_.equivalences_json.Trim()
                 if (-not $equivalencesJson.StartsWith('[')) { $equivalencesJson = "[$equivalencesJson]" }
+                $imagesJson = $_.images_json.Trim()
+                if (-not $imagesJson.StartsWith('[')) { $imagesJson = "[$imagesJson]" }
                 $jsonFields = @(
                     ($_.reference_casak | ConvertTo-Json -Compress),
                     ($_.famille_code | ConvertTo-Json -Compress),
@@ -153,7 +164,7 @@ try {
                     $equivalencesJson,
                     ($_.applications | ConvertTo-Json -Compress)
                 )
-                '{{"referenceCasak":{0},"famille":{1},"designation":{2},"oem":{3},"equivalences":{4},"applications":{5}}}' -f $jsonFields
+                '{{"referenceCasak":{0},"famille":{1},"designation":{2},"oem":{3},"equivalences":{4},"applications":{5},"images":{6}}}' -f ($jsonFields + $imagesJson)
             })
             "[$($catalogueJsonLines -join ',')]" | Set-Content -LiteralPath $JsonOutput -Encoding UTF8
             "JSON généré : $JsonOutput ($($catalogueJsonLines.Count) références)"

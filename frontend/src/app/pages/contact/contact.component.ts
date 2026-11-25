@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule, Validators, NonNullableFormBuilder } from '@angular/forms';
+import { finalize } from 'rxjs';
 import { SiteHeaderComponent } from '../../layout/site-header/site-header.component';
 
 @Component({
@@ -11,7 +13,9 @@ import { SiteHeaderComponent } from '../../layout/site-header/site-header.compon
 })
 export class ContactComponent {
   private readonly formBuilder = inject(NonNullableFormBuilder);
-  protected readonly envoiPret = signal(false);
+  private readonly http = inject(HttpClient);
+  protected readonly envoiEnCours = signal(false);
+  protected readonly statutEnvoi = signal<'succes' | 'erreur' | null>(null);
 
   protected readonly formulaire = this.formBuilder.group({
     nom: ['', [Validators.required, Validators.maxLength(120)]],
@@ -24,13 +28,23 @@ export class ContactComponent {
   });
 
   protected envoyer(): void {
-    this.envoiPret.set(false);
+    this.statutEnvoi.set(null);
     if (this.formulaire.invalid) {
       this.formulaire.markAllAsTouched();
       return;
     }
 
-    this.envoiPret.set(true);
+    const valeurs = this.formulaire.getRawValue();
+    this.envoiEnCours.set(true);
+    this.http.post<{ message: string }>('/api/contact', valeurs).pipe(
+      finalize(() => this.envoiEnCours.set(false))
+    ).subscribe({
+      next: () => {
+        this.statutEnvoi.set('succes');
+        this.formulaire.reset();
+      },
+      error: () => this.statutEnvoi.set('erreur')
+    });
   }
 
   protected estInvalide(champ: keyof typeof this.formulaire.controls): boolean {

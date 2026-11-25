@@ -1,0 +1,4 @@
+embed-server --server-config=standalone.xml --std-out=echo
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-class-name=org.postgresql.Driver)
+/subsystem=datasources/data-source=CasakAutoDS:add(jndi-name=java:jboss/datasources/CasakAutoDS,driver-name=postgresql,connection-url="jdbc:postgresql://${env.POSTGRES_HOST:postgres}:${env.POSTGRES_PORT:5432}/${env.POSTGRES_DB:casak_auto}",user-name="${env.POSTGRES_USER:casak_auto}",password="${env.POSTGRES_PASSWORD}",min-pool-size=1,max-pool-size=10,enabled=true,use-java-context=true)
+stop-embedded-server
