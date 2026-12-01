@@ -5,7 +5,5 @@
     </resources>
     <dependencies>
         <module name="java.se"/>
-        <module name="jakarta.api"/>
-        <module name="jakarta.transaction.api"/>
     </dependencies>
 </module>

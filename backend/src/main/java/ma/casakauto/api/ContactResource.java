@@ -10,11 +10,15 @@ import jakarta.ws.rs.core.Response;
 import ma.casakauto.service.ContactMailService;
 
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @Path("/contact")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 public class ContactResource {
+
+    private static final Logger LOGGER = Logger.getLogger(ContactResource.class.getName());
 
     @Inject
     ContactMailService contactMailService;
@@ -38,6 +42,7 @@ public class ContactResource {
                     .entity(Map.of("message", "Le formulaire est temporairement indisponible."))
                     .build();
         } catch (Exception exception) {
+            LOGGER.log(Level.SEVERE, "Échec de l’envoi du formulaire de contact.", exception);
             return Response.serverError()
                     .entity(Map.of("message", "L’envoi a échoué. Merci de réessayer."))
                     .build();

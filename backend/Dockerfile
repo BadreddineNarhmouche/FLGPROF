@@ -5,7 +5,7 @@ COPY pom.xml ./
 COPY src ./src
 RUN mvn -B -DskipTests -Dmaven.wagon.http.retryHandler.count=5 package
 
-FROM quay.io/wildfly/wildfly:latest-jdk21
+FROM quay.io/wildfly/wildfly:41.0.1.Final-jdk21
 
 USER root
 RUN mkdir -p /opt/jboss/wildfly/modules/org/postgresql/main
