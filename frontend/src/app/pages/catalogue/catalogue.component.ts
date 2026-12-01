@@ -59,10 +59,16 @@ export class CatalogueComponent {
 
   protected readonly resultats = computed(() => {
     const terme = this.recherche().trim().toLocaleLowerCase('fr');
+    const termeReference = this.normaliserReference(terme);
     const famille = this.familleActive();
     return this.produits().filter((produit) => {
       if (famille !== 'tous' && produit.famille !== famille) return false;
       if (!terme) return true;
+      const references = [
+        produit.referenceCasak,
+        ...produit.oem,
+        ...produit.equivalences.map(({ reference }) => reference)
+      ];
       const indexRecherche = [
         produit.referenceCasak,
         produit.designation,
@@ -70,7 +76,8 @@ export class CatalogueComponent {
         ...produit.oem,
         ...produit.equivalences.map(({ marque, reference }) => `${marque} ${reference}`)
       ].join(' ').toLocaleLowerCase('fr');
-      return indexRecherche.includes(terme);
+      const indexReferences = references.map((reference) => this.normaliserReference(reference)).join(' ');
+      return indexRecherche.includes(terme) || indexReferences.includes(termeReference);
     });
   });
 
@@ -124,6 +131,10 @@ export class CatalogueComponent {
       equivalences: this.normaliserEquivalences(produit.equivalences),
       applications: produit.applications ?? ''
     };
+  }
+
+  private normaliserReference(reference: string): string {
+    return reference.toLocaleLowerCase('fr').replace(/\s+/g, '');
   }
 
   private normaliserListeTexte(value: unknown): string[] {
