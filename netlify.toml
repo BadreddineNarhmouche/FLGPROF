@@ -1,0 +1,6 @@
+[build]
+command = "npm --prefix frontend ci && npm --prefix frontend run build"
+publish = "frontend/dist/casak-auto-frontend/browser"
+
+[build.environment]
+NODE_VERSION = "22"
