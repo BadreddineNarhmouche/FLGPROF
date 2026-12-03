@@ -7,6 +7,23 @@ import { SiteHeaderComponent } from '../../layout/site-header/site-header.compon
 
 type FamilleCode = 'air' | 'huile' | 'gasoil' | 'habitacle';
 
+const ORDRE_FILTRES_AIR = new Map(
+  ['fa182', 'fa028', 'fa170', 'fa928', 'fa006', 'fa092', 'fa027', 'fa530', 'fa016', 'fa591']
+    .map((reference, index) => [reference, index])
+);
+
+const ORDRE_FILTRES_HUILE = new Map(
+  [
+    'do225', 'do1800', 'do1801', 'fc58', 'fc25', 'do218', '90915-yzzb2',
+    '26320-2u000', '26320-2f000', 'md069782', 'fc95', 'fc28', 'fc08', 'fc17', 'fc21'
+  ].map((reference, index) => [reference, index])
+);
+
+const ORDRE_FILTRES_GASOIL = new Map(
+  ['fc50', 'fc38', 'fc90', '190197', 'kc63', '31922-2b900', '31922-2e900', 'fc29']
+    .map((reference, index) => [reference, index])
+);
+
 interface Equivalence {
   marque: string;
   reference: string;
@@ -61,7 +78,7 @@ export class CatalogueComponent {
     const terme = this.recherche().trim().toLocaleLowerCase('fr');
     const termeReference = this.normaliserReference(terme);
     const famille = this.familleActive();
-    return this.produits().filter((produit) => {
+    const resultats = this.produits().filter((produit) => {
       if (famille !== 'tous' && produit.famille !== famille) return false;
       if (!terme) return true;
       const references = [
@@ -78,6 +95,17 @@ export class CatalogueComponent {
       ].join(' ').toLocaleLowerCase('fr');
       const indexReferences = references.map((reference) => this.normaliserReference(reference)).join(' ');
       return indexRecherche.includes(terme) || indexReferences.includes(termeReference);
+    });
+    if (famille === 'tous' || famille === 'habitacle') return resultats;
+    const ordreFamille = famille === 'air'
+      ? ORDRE_FILTRES_AIR
+      : famille === 'huile' ? ORDRE_FILTRES_HUILE : ORDRE_FILTRES_GASOIL;
+    return resultats.sort((a, b) => {
+      const ordreA = ordreFamille.get(this.normaliserReference(a.referenceCasak));
+      const ordreB = ordreFamille.get(this.normaliserReference(b.referenceCasak));
+      if (ordreA === undefined) return ordreB === undefined ? 0 : 1;
+      if (ordreB === undefined) return -1;
+      return ordreA - ordreB;
     });
   });
 
