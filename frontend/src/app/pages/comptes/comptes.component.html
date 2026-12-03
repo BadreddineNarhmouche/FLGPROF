@@ -1,0 +1,77 @@
+<app-site-header />
+
+<main class="accounts-page">
+  <div class="accounts-container">
+    <header class="page-heading">
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Gestion des comptes</h1>
+      <p>Créez les comptes clients et consultez les comptes existants. La création est réservée à l’administrateur.</p>
+    </header>
+
+    <div class="accounts-layout">
+      <section class="panel create-panel" aria-labelledby="create-title">
+        <p class="eyebrow">NOUVEAU CLIENT</p>
+        <h2 id="create-title">Créer un compte client</h2>
+        <form [formGroup]="formulaire" (ngSubmit)="creerCompte()" novalidate>
+          <div class="field">
+            <label for="account-name">Nom complet</label>
+            <input id="account-name" type="text" formControlName="nom" autocomplete="name">
+            @if (formulaire.controls.nom.invalid && formulaire.controls.nom.touched) {
+              <small>Le nom est obligatoire (120 caractères maximum).</small>
+            }
+          </div>
+          <div class="field">
+            <label for="account-email">Adresse e-mail</label>
+            <input id="account-email" type="email" formControlName="email" autocomplete="email">
+            @if (formulaire.controls.email.invalid && formulaire.controls.email.touched) {
+              <small>Entrez une adresse e-mail valide.</small>
+            }
+          </div>
+          <div class="field">
+            <label for="account-password">Mot de passe temporaire</label>
+            <input id="account-password" type="password" formControlName="motDePasse" autocomplete="new-password">
+            <small>12 à 128 caractères. Communiquez-le au client par un canal privé.</small>
+          </div>
+          <button class="primary-button" type="submit" [disabled]="creationEnCours()">
+            {{ creationEnCours() ? 'Création…' : 'Créer le compte client' }}
+          </button>
+        </form>
+        @if (erreur()) { <p class="feedback error" role="alert">{{ erreur() }}</p> }
+        @if (confirmation()) { <p class="feedback success" role="status">{{ confirmation() }}</p> }
+      </section>
+
+      <section class="panel accounts-panel" aria-labelledby="accounts-title">
+        <div class="list-heading">
+          <div>
+            <p class="eyebrow">ACCÈS AU SITE</p>
+            <h2 id="accounts-title">Comptes existants</h2>
+          </div>
+          <span class="count">{{ comptes().length }}</span>
+        </div>
+
+        @if (chargement()) {
+          <p class="list-message" role="status">Chargement des comptes…</p>
+        } @else if (comptes().length === 0) {
+          <p class="list-message">Aucun compte n’a été créé.</p>
+        } @else {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Nom</th><th>E-mail</th><th>Type</th></tr>
+              </thead>
+              <tbody>
+                @for (compte of comptes(); track compte.id) {
+                  <tr>
+                    <td>{{ compte.nom }}</td>
+                    <td>{{ compte.email }}</td>
+                    <td><span class="role-badge">{{ compte.role === 'ADMIN' ? 'Administrateur' : 'Client' }}</span></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </div>
+  </div>
+</main>

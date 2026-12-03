@@ -1,0 +1,43 @@
+:host { display:block; min-height:100vh; color:var(--ink); background:#f3f7fb; }
+.cart-page { min-height:calc(100vh - var(--header-height)); padding:calc(var(--header-height) + 2.5rem) 1.25rem 4rem; }
+.cart-container { width:min(1120px, 100%); margin:0 auto; }
+.page-heading { margin-bottom:2rem; }
+.eyebrow { margin:0 0 .65rem; color:var(--blue); font-size:.68rem; font-weight:900; letter-spacing:.14em; }
+h1,h2 { margin:0; color:var(--navy); letter-spacing:-.05em; }
+h1 { font-size:clamp(2.2rem, 5vw, 3.5rem); }
+h2 { font-size:1.4rem; }
+.page-heading > p:last-child { max-width:650px; margin:.8rem 0 0; color:#64748b; line-height:1.6; }
+.cart-layout { display:grid; grid-template-columns:minmax(0, 1.3fr) minmax(280px, .7fr); gap:1.25rem; align-items:start; }
+.panel,.empty-cart { min-width:0; padding:clamp(1.25rem, 3vw, 2rem); border:1px solid #e1e8f0; border-radius:10px; background:white; box-shadow:0 12px 32px #071a370b; }
+.panel-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+.panel-heading .eyebrow { margin-bottom:.45rem; }
+.count { display:grid; min-width:38px; height:38px; place-items:center; border-radius:50%; background:#e8f4fc; color:var(--navy); font-weight:900; }
+.cart-items { display:grid; gap:.75rem; margin:0; padding:0; list-style:none; }
+.cart-item { display:grid; grid-template-columns:74px minmax(0,1fr) 92px auto; gap:.9rem; align-items:center; padding:.75rem 0; border-bottom:1px solid #e7edf4; }
+.product-image { display:grid; width:74px; height:68px; place-items:center; overflow:hidden; border-radius:6px; background:#edf3f7; }
+.product-image img { width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
+.product-image span { color:#9aacbc; font-size:1.5rem; font-weight:900; }
+.product-info { min-width:0; }
+.product-info h3 { margin:0; color:var(--navy); font-size:1rem; }
+.product-info p { margin:.25rem 0 0; color:#718099; font-size:.75rem; line-height:1.4; }
+.quantity-field { display:grid; gap:.3rem; color:#718099; font-size:.65rem; font-weight:800; }
+.quantity-field input { width:100%; min-height:40px; padding:.4rem; border:1px solid #ccd7e4; border-radius:4px; font:inherit; color:var(--navy); }
+.remove-button { padding:.4rem; border:0; background:none; color:#a51e2d; font:inherit; font-size:.68rem; font-weight:800; cursor:pointer; }
+.price-note { margin:1.1rem 0 0; padding:.9rem; border-radius:5px; background:#eff7fd; color:#38536c; font-size:.77rem; line-height:1.5; }
+.checkout-panel h2 { margin-bottom:1.4rem; }
+.field { display:grid; gap:.4rem; margin:1rem 0; }
+.field label { color:var(--navy); font-size:.78rem; font-weight:800; }
+.field input,.field textarea { width:100%; min-height:46px; padding:.7rem .8rem; border:1px solid #ccd7e4; border-radius:5px; color:var(--ink); font:inherit; resize:vertical; }
+.field input:focus,.field textarea:focus { outline:2px solid #3aa0e855; border-color:var(--blue); }
+.field small { color:#a51e2d; font-size:.7rem; line-height:1.5; }
+.primary-button { display:inline-flex; width:100%; min-height:48px; align-items:center; justify-content:center; margin-top:.5rem; padding:.7rem; border:0; border-radius:4px; background:var(--red); color:white; font:inherit; font-size:.72rem; font-weight:900; letter-spacing:.04em; text-align:center; text-decoration:none; text-transform:uppercase; cursor:pointer; }
+.primary-button:disabled { opacity:.65; cursor:wait; }
+.empty-cart { padding:3rem 1.5rem; text-align:center; }
+.empty-cart p { color:#64748b; line-height:1.6; }
+.empty-cart .primary-button { max-width:260px; }
+.feedback { margin:1rem 0; padding:.9rem; border-radius:5px; font-size:.82rem; line-height:1.5; }
+.feedback.error { color:#8e2323; background:#fff0ef; }
+.feedback.success { color:#145a37; background:#eaf8ef; }
+.continue-link { display:inline-block; margin-top:1rem; color:var(--blue); font-weight:800; }
+@media (max-width:760px) { .cart-layout { grid-template-columns:1fr; }.cart-page { padding-top:calc(var(--header-height) + 1.5rem); } }
+@media (max-width:520px) { .cart-item { grid-template-columns:58px minmax(0,1fr) 76px; gap:.6rem; }.product-image { width:58px; height:56px; }.remove-button { grid-column:2 / -1; justify-self:end; } }

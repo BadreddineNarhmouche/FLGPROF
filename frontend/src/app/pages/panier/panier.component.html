@@ -1,0 +1,82 @@
+<app-site-header />
+
+<main class="cart-page">
+  <div class="cart-container">
+    <header class="page-heading">
+      <p class="eyebrow">ESPACE CLIENT</p>
+      <h1>Mon panier</h1>
+      <p>Vérifiez les références et les quantités avant d’envoyer votre demande de commande.</p>
+    </header>
+
+    @if (confirmation()) {
+      <p class="feedback success" role="status">{{ confirmation() }}</p>
+      <a class="continue-link" routerLink="/catalogue">Continuer à parcourir le catalogue</a>
+    } @else if (panier.articles().length === 0) {
+      <section class="empty-cart">
+        <h2>Votre panier est vide.</h2>
+        <p>Ajoutez des filtres depuis le catalogue pour préparer votre commande.</p>
+        <a class="primary-button" routerLink="/catalogue">Voir le catalogue</a>
+      </section>
+    } @else {
+      <div class="cart-layout">
+        <section class="panel items-panel" aria-labelledby="items-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">SÉLECTION</p><h2 id="items-title">Produits demandés</h2></div>
+            <span class="count">{{ panier.nombreArticles() }}</span>
+          </div>
+          <ul class="cart-items">
+            @for (article of panier.articles(); track article.referenceCasak) {
+              <li class="cart-item">
+                <div class="product-image">
+                  @if (article.image) {
+                    <img [src]="article.image" [alt]="article.designation" loading="lazy">
+                  } @else {
+                    <span aria-hidden="true">FLG</span>
+                  }
+                </div>
+                <div class="product-info">
+                  <h3>{{ article.referenceCasak }}</h3>
+                  <p>{{ article.designation }}</p>
+                </div>
+                <label class="quantity-field">
+                  <span>Quantité</span>
+                  <input type="number" min="1" max="99" step="1" [value]="article.quantite"
+                         (change)="modifierQuantite(article.referenceCasak, $event)">
+                </label>
+                <button class="remove-button" type="button" (click)="panier.retirer(article.referenceCasak)">
+                  Retirer
+                </button>
+              </li>
+            }
+          </ul>
+          <p class="price-note">Le prix et la disponibilité seront confirmés par CASAK AUTO après réception. Aucun paiement en ligne n’est demandé.</p>
+        </section>
+
+        <section class="panel checkout-panel" aria-labelledby="checkout-title">
+          <p class="eyebrow">LIVRAISON</p>
+          <h2 id="checkout-title">Confirmer la demande</h2>
+          <form [formGroup]="formulaire" (ngSubmit)="confirmerCommande()" novalidate>
+            <div class="field">
+              <label for="order-phone">Téléphone</label>
+              <input id="order-phone" type="tel" formControlName="telephone" autocomplete="tel">
+              @if (formulaire.controls.telephone.invalid && formulaire.controls.telephone.touched) {
+                <small>Un numéro de téléphone est requis (40 caractères maximum).</small>
+              }
+            </div>
+            <div class="field">
+              <label for="order-address">Adresse de livraison</label>
+              <textarea id="order-address" rows="4" formControlName="adresseLivraison" autocomplete="street-address"></textarea>
+              @if (formulaire.controls.adresseLivraison.invalid && formulaire.controls.adresseLivraison.touched) {
+                <small>Une adresse de livraison est requise (500 caractères maximum).</small>
+              }
+            </div>
+            <button class="primary-button" type="submit" [disabled]="envoiEnCours()">
+              {{ envoiEnCours() ? 'Envoi…' : 'Confirmer la demande de commande' }}
+            </button>
+          </form>
+          @if (erreur()) { <p class="feedback error" role="alert">{{ erreur() }}</p> }
+        </section>
+      </div>
+    }
+  </div>
+</main>

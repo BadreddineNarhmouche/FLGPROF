@@ -1,0 +1,49 @@
+<app-site-header />
+
+<main class="orders-page">
+  <div class="orders-container">
+    <header class="page-heading">
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Commandes reçues</h1>
+      <p>Les nouvelles demandes de commande transmises par les clients apparaissent ici.</p>
+    </header>
+
+    @if (erreur()) { <p class="feedback error" role="alert">{{ erreur() }}</p> }
+    @if (chargement()) {
+      <p class="list-message" role="status">Chargement des commandes…</p>
+    } @else if (commandes().length === 0) {
+      <section class="empty-state"><h2>Aucune commande pour le moment.</h2><p>Les prochaines demandes des clients s’afficheront ici.</p></section>
+    } @else {
+      <section class="orders-list" aria-label="Liste des commandes">
+        @for (commande of commandes(); track commande.id) {
+          <article class="order-card">
+            <header class="order-heading">
+              <div>
+                <p class="eyebrow">COMMANDE · {{ commande.id.slice(0, 8) }}</p>
+                <h2>{{ commande.customerName }}</h2>
+                <a class="customer-email" [href]="'mailto:' + commande.customerEmail">{{ commande.customerEmail }}</a>
+              </div>
+              <div class="order-meta">
+                <span class="status-badge">Nouvelle</span>
+                <time [attr.datetime]="commande.createdAt">{{ commande.createdAt | date:'dd/MM/yyyy HH:mm' }}</time>
+              </div>
+            </header>
+
+            <div class="order-details">
+              <div><h3>Téléphone</h3><a [href]="'tel:' + commande.telephone">{{ commande.telephone }}</a></div>
+              <div><h3>Adresse de livraison</h3><p>{{ commande.adresseLivraison }}</p></div>
+            </div>
+
+            <div class="items-heading"><h3>Références demandées</h3><span>{{ commande.articles.length }} ligne(s)</span></div>
+            <ul class="order-items">
+              @for (article of commande.articles; track article.referenceCasak) {
+                <li><span>{{ article.referenceCasak }}</span><strong>× {{ article.quantite }}</strong></li>
+              }
+            </ul>
+            <p class="price-note">À confirmer avec le client : prix et disponibilité. Aucun paiement en ligne n’a été reçu.</p>
+          </article>
+        }
+      </section>
+    }
+  </div>
+</main>

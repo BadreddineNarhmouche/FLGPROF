@@ -52,6 +52,11 @@
                 }
                 @if (produit.applications) { <div><dt>Applications</dt><dd>{{ produit.applications }}</dd></div> }
               </dl>
+              @if (compte()?.role === 'CUSTOMER') {
+                <button class="add-to-cart" type="button" (click)="ajouterAuPanier(produit)">
+                  {{ articleAjoute() === produit.referenceCasak ? 'Ajouté au panier' : 'Ajouter au panier' }}
+                </button>
+              }
             </article>
           }
         </div>
@@ -59,7 +64,7 @@
     </div>
   </section>
 
-  <section class="catalogue-cta"><div class="container"><div><p class="eyebrow light">BESOIN D’UNE CONFIRMATION ?</p><h2>Notre équipe vous aide à identifier la bonne référence.</h2></div><a routerLink="/contact">Contacter CASAK AUTO <span aria-hidden="true">→</span></a></div></section>
+  <section class="catalogue-cta"><div class="container"><div><p class="eyebrow light">BESOIN D’UNE CONFIRMATION ?</p><h2>Notre équipe vous aide à identifier la bonne référence.</h2></div><a href="mailto:casakauto1@gmail.com">Écrire à CASAK AUTO <span aria-hidden="true">→</span></a></div></section>
 </main>
 
-<footer class="page-footer"><div class="container"><span>© 2026 CASAK AUTO · FLG PRO FILTER</span><a routerLink="/">Retour à l’accueil</a></div></footer>
+<footer class="page-footer"><div class="container"><span>© 2026 CASAK AUTO · FLG PRO FILTER</span></div></footer>

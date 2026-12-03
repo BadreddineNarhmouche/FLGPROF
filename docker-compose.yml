@@ -36,6 +36,10 @@ services:
       SMTP_FROM: ${SMTP_FROM:-casakauto1@gmail.com}
       SMTP_TO: ${SMTP_TO:-casakauto1@gmail.com}
       SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:4200}
+      ADMIN_NAME: ${ADMIN_NAME:-Administrateur CASAK AUTO}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     ports:
       - "${BACKEND_PORT:-8080}:8080"
     depends_on:

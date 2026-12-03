@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { SiteHeaderComponent } from '../../layout/site-header/site-header.component';
+import { AuthService } from '../../core/auth/auth.service';
+import { CartService } from '../../core/cart/cart.service';
 
 type FamilleCode = 'air' | 'huile' | 'gasoil' | 'habitacle';
 
@@ -51,7 +53,7 @@ interface ProduitCatalogueBrut {
 
 @Component({
   selector: 'app-catalogue',
-  imports: [RouterLink, SiteHeaderComponent],
+  imports: [SiteHeaderComponent],
   templateUrl: './catalogue.component.html',
   styleUrl: './catalogue.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -60,7 +62,10 @@ export class CatalogueComponent {
   private readonly http = inject(HttpClient);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly route = inject(ActivatedRoute);
+  private readonly cart = inject(CartService);
 
+  protected readonly compte = inject(AuthService).compte;
+  protected readonly articleAjoute = signal('');
   protected readonly produits = signal<ProduitCatalogue[]>([]);
   protected readonly recherche = signal('');
   protected readonly familleActive = signal<FamilleCode | 'tous'>('tous');
@@ -147,6 +152,15 @@ export class CatalogueComponent {
 
   protected equivalencesHorsOem(produit: ProduitCatalogue): Equivalence[] {
     return produit.equivalences.filter(({ marque }) => marque !== 'OEM');
+  }
+
+  protected ajouterAuPanier(produit: ProduitCatalogue): void {
+    this.cart.ajouter({
+      referenceCasak: produit.referenceCasak,
+      designation: produit.designation,
+      image: produit.images[0] ?? null
+    });
+    this.articleAjoute.set(produit.referenceCasak);
   }
 
   private normaliserProduit(produit: ProduitCatalogueBrut): ProduitCatalogue {

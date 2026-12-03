@@ -1,0 +1,22 @@
+:host { display: block; min-height: 100vh; color: var(--ink); background: #f3f7fb; }
+.skip-link { position: fixed; z-index: 50; top: -4rem; left: 1rem; padding: .7rem 1rem; color: var(--navy); background: white; }
+.skip-link:focus { top: 1rem; }
+.auth-header { display: flex; height: 76px; align-items: center; justify-content: center; padding: .75rem 1.25rem; background: white; box-shadow: 0 4px 18px #071a3712; }
+.auth-header img { display: block; width: min(220px, 70vw); max-height: 56px; object-fit: contain; }
+.auth-page { display: grid; min-height: calc(100vh - 76px); place-items: center; padding: 2rem 1.25rem 3rem; }
+.auth-card { width: min(100%, 470px); padding: clamp(1.5rem, 5vw, 2.75rem); border: 1px solid #e1e8f0; border-radius: 12px; background: white; box-shadow: 0 18px 50px #071a3712; }
+.eyebrow { margin: 0 0 .7rem; color: var(--blue); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
+h1 { margin: 0; color: var(--navy); font-size: clamp(2rem, 7vw, 2.8rem); letter-spacing: -.06em; }
+.intro { margin: .65rem 0 1.5rem; color: #64748b; line-height: 1.6; }
+.field { display: grid; gap: .4rem; margin: 1rem 0; }
+.field label { color: var(--navy); font-size: .78rem; font-weight: 800; }
+.field input { min-height: 46px; padding: .7rem .8rem; border: 1px solid #ccd7e4; border-radius: 5px; color: var(--ink); font: inherit; }
+.field input:focus { outline: 2px solid #3aa0e855; border-color: var(--blue); }
+.field small { color: #738198; font-size: .72rem; }
+.primary-button { width: 100%; min-height: 48px; margin-top: .5rem; border: 0; border-radius: 4px; background: var(--red); color: white; font: inherit; font-size: .76rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.primary-button:disabled { opacity: .65; cursor: wait; }
+.role-badge { display: inline-block; margin: 0 0 1rem; padding: .45rem .7rem; border-radius: 99px; background: #e8f4fc; color: var(--navy); font-size: .75rem; font-weight: 800; }
+.account-admin-link { display: block; margin: 0 0 1rem; color: var(--blue); font-size: .85rem; font-weight: 800; }
+.feedback { margin: 1rem 0 0; padding: .8rem; border-radius: 5px; font-size: .8rem; line-height: 1.5; }
+.feedback.error { color: #8e2323; background: #fff0ef; }
+.feedback.success { color: #145a37; background: #eaf8ef; }
