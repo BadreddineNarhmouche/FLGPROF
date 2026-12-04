@@ -24,7 +24,10 @@ export class PanierComponent {
 
   protected readonly formulaire = this.formBuilder.group({
     telephone: ['', [Validators.required, Validators.maxLength(40)]],
-    adresseLivraison: ['', [Validators.required, Validators.maxLength(500)]]
+    adresseLivraison: ['', [Validators.required, Validators.maxLength(500)]],
+    modePaiement: this.formBuilder.control<'CHEQUE' | 'ESPECES' | ''>('', {
+      validators: [Validators.required]
+    })
   });
 
   protected modifierQuantite(referenceCasak: string, event: Event): void {
@@ -44,9 +47,17 @@ export class PanierComponent {
       return;
     }
 
+    const valeurs = this.formulaire.getRawValue();
+    if (valeurs.modePaiement !== 'CHEQUE' && valeurs.modePaiement !== 'ESPECES') {
+      this.formulaire.controls.modePaiement.markAsTouched();
+      return;
+    }
+
     this.envoiEnCours.set(true);
     this.orders.creer({
-      ...this.formulaire.getRawValue(),
+      telephone: valeurs.telephone,
+      adresseLivraison: valeurs.adresseLivraison,
+      modePaiement: valeurs.modePaiement,
       articles: articles.map(({ referenceCasak, quantite }) => ({ referenceCasak, quantite }))
     }).pipe(
       finalize(() => this.envoiEnCours.set(false))

@@ -11,6 +11,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import ma.casakauto.entity.Account;
 import ma.casakauto.entity.AccountRole;
+import ma.casakauto.entity.PaymentMethod;
 import ma.casakauto.security.RequireAccount;
 import ma.casakauto.service.AuthService;
 import ma.casakauto.service.OrderService;
@@ -56,12 +57,28 @@ public class OrderResource {
         return orderService.lister();
     }
 
+    @GET
+    @Path("/mine")
+    @RequireAccount(roles = AccountRole.CUSTOMER)
+    public Response mesCommandes(@CookieParam(SESSION_COOKIE) String token) {
+        Optional<Account> client = authService.trouverCompteActif(token);
+        if (client.isEmpty()) {
+            return reponseErreur(Response.Status.UNAUTHORIZED, "Connexion requise.");
+        }
+        return Response.ok(orderService.listerParCompte(client.get().getId())).build();
+    }
+
     private String valider(OrderRequest demande) {
         if (demande == null || demande.telephone() == null || demande.telephone().isBlank()
                 || demande.telephone().trim().length() > 40
                 || demande.adresseLivraison() == null || demande.adresseLivraison().isBlank()
                 || demande.adresseLivraison().trim().length() > 500) {
             return "Saisissez un téléphone et une adresse de livraison valides.";
+        }
+        if (demande.modePaiement() == null
+                || (demande.modePaiement() != PaymentMethod.CHEQUE
+                && demande.modePaiement() != PaymentMethod.ESPECES)) {
+            return "Choisissez un mode de paiement : chèque ou espèces.";
         }
         if (demande.articles() == null || demande.articles().isEmpty() || demande.articles().size() > 50) {
             return "Le panier doit contenir entre 1 et 50 références.";

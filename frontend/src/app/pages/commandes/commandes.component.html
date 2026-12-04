@@ -32,6 +32,7 @@
             <div class="order-details">
               <div><h3>Téléphone</h3><a [href]="'tel:' + commande.telephone">{{ commande.telephone }}</a></div>
               <div><h3>Adresse de livraison</h3><p>{{ commande.adresseLivraison }}</p></div>
+              <div><h3>Mode de paiement souhaité</h3><p>{{ commande.modePaiement === 'CHEQUE' ? 'Chèque' : commande.modePaiement === 'ESPECES' ? 'Espèces' : 'Non renseigné' }}</p></div>
             </div>
 
             <div class="items-heading"><h3>Références demandées</h3><span>{{ commande.articles.length }} ligne(s)</span></div>
@@ -40,7 +41,7 @@
                 <li><span>{{ article.referenceCasak }}</span><strong>× {{ article.quantite }}</strong></li>
               }
             </ul>
-            <p class="price-note">À confirmer avec le client : prix et disponibilité. Aucun paiement en ligne n’a été reçu.</p>
+            <p class="price-note">Mode de paiement indiqué à titre de préférence. Prix et disponibilité à confirmer avec le client; aucun paiement n’a été effectué en ligne.</p>
           </article>
         }
       </section>

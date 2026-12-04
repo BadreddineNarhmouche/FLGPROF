@@ -13,6 +13,7 @@ export interface Commande {
   customerEmail: string;
   telephone: string;
   adresseLivraison: string;
+  modePaiement: 'CHEQUE' | 'ESPECES' | null;
   status: 'NEW';
   createdAt: string;
   articles: ArticleCommande[];
@@ -21,6 +22,7 @@ export interface Commande {
 export interface NouvelleCommande {
   telephone: string;
   adresseLivraison: string;
+  modePaiement: 'CHEQUE' | 'ESPECES';
   articles: ArticleCommande[];
 }
 
@@ -34,5 +36,9 @@ export class OrdersService {
 
   lister(): Observable<Commande[]> {
     return this.http.get<Commande[]>('/api/orders', { withCredentials: true });
+  }
+
+  mesCommandes(): Observable<Commande[]> {
+    return this.http.get<Commande[]>('/api/orders/mine', { withCredentials: true });
   }
 }

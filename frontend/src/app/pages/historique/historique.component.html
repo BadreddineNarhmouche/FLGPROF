@@ -1,0 +1,56 @@
+<app-site-header />
+
+<main class="history-page">
+  <div class="history-container">
+    <header class="page-heading">
+      <p class="eyebrow">ESPACE CLIENT</p>
+      <h1>Mes commandes</h1>
+      <p>Retrouvez ici les demandes de commande envoyées avec votre compte.</p>
+    </header>
+
+    @if (chargement()) {
+      <p class="state-message" role="status">Chargement de votre historique…</p>
+    } @else if (erreur()) {
+      <p class="feedback error" role="alert">{{ erreur() }}</p>
+    } @else if (commandes().length === 0) {
+      <section class="empty-state">
+        <h2>Vous n’avez pas encore passé de commande.</h2>
+        <p>Les commandes confirmées depuis votre panier apparaîtront ici.</p>
+        <a class="primary-link" routerLink="/catalogue">Parcourir le catalogue</a>
+      </section>
+    } @else {
+      <section class="orders-list" aria-label="Historique de mes commandes">
+        @for (commande of commandes(); track commande.id) {
+          <article class="order-card">
+            <header class="order-heading">
+              <div>
+                <p class="eyebrow">COMMANDE · {{ commande.id.slice(0, 8) }}</p>
+                <time [attr.datetime]="commande.createdAt">{{ commande.createdAt | date:'dd/MM/yyyy à HH:mm' }}</time>
+              </div>
+              <span class="status-badge">Reçue</span>
+            </header>
+
+            <ul class="order-items">
+              @for (article of commande.articles; track article.referenceCasak) {
+                <li>
+                  <span>{{ article.referenceCasak }}</span>
+                  <strong>Quantité : {{ article.quantite }}</strong>
+                </li>
+              }
+            </ul>
+
+            <div class="delivery-details">
+              <div><h2>Téléphone</h2><a [href]="'tel:' + commande.telephone">{{ commande.telephone }}</a></div>
+              <div><h2>Adresse de livraison</h2><p>{{ commande.adresseLivraison }}</p></div>
+              <div><h2>Mode de paiement souhaité</h2><p>{{ commande.modePaiement === 'CHEQUE' ? 'Chèque' : commande.modePaiement === 'ESPECES' ? 'Espèces' : 'Non renseigné' }}</p></div>
+            </div>
+
+            <p class="price-note">
+              Le mode choisi est une préférence. Le prix et la disponibilité restent à confirmer par CASAK AUTO; aucun paiement n’a été effectué en ligne.
+            </p>
+          </article>
+        }
+      </section>
+    }
+  </div>
+</main>

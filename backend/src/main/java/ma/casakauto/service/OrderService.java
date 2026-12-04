@@ -30,6 +30,7 @@ public class OrderService {
         commande.setAccount(account);
         commande.setTelephone(demande.telephone().trim());
         commande.setAdresseLivraison(demande.adresseLivraison().trim());
+        commande.setModePaiement(demande.modePaiement());
         for (OrderRequest.ArticleDemande articleDemande : demande.articles()) {
             OrderItem article = new OrderItem();
             article.setReferenceCasak(articleDemande.referenceCasak().trim());
@@ -48,6 +49,20 @@ public class OrderService {
                                 + "join fetch c.account left join fetch c.articles "
                                 + "order by c.createdAt desc",
                         CustomerOrder.class)
+                .getResultList()
+                .stream()
+                .map(OrderResponse::depuis)
+                .toList();
+    }
+
+    @Transactional
+    public List<OrderResponse> listerParCompte(UUID accountId) {
+        return entityManager.createQuery(
+                        "select distinct c from CustomerOrder c "
+                                + "join fetch c.account left join fetch c.articles "
+                                + "where c.account.id = :accountId order by c.createdAt desc",
+                        CustomerOrder.class)
+                .setParameter("accountId", accountId)
                 .getResultList()
                 .stream()
                 .map(OrderResponse::depuis)

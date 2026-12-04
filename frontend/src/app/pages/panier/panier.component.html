@@ -70,6 +70,17 @@
                 <small>Une adresse de livraison est requise (500 caractères maximum).</small>
               }
             </div>
+            <div class="field">
+              <label for="order-payment">Mode de paiement souhaité</label>
+              <select id="order-payment" formControlName="modePaiement">
+                <option value="">Choisir un mode de paiement</option>
+                <option value="CHEQUE">Chèque</option>
+                <option value="ESPECES">Espèces</option>
+              </select>
+              @if (formulaire.controls.modePaiement.invalid && formulaire.controls.modePaiement.touched) {
+                <small>Choisissez le paiement par chèque ou en espèces.</small>
+              }
+            </div>
             <button class="primary-button" type="submit" [disabled]="envoiEnCours()">
               {{ envoiEnCours() ? 'Envoi…' : 'Confirmer la demande de commande' }}
             </button>

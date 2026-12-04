@@ -19,7 +19,7 @@ describe('CatalogueComponent', () => {
     return { fixture, http };
   }
 
-  it('trouve une référence même si la recherche contient des espaces', async () => {
+  it('retire le bandeau de présentation et conserve la liste des produits', async () => {
     const { fixture, http } = await chargerCatalogue([{
       referenceCasak: 'FLG1500A098',
       famille: 'air',
@@ -30,13 +30,10 @@ describe('CatalogueComponent', () => {
       applications: ''
     }]);
 
-    const recherche = fixture.nativeElement.querySelector('#catalogue-search') as HTMLInputElement;
-    recherche.value = '1500 A098';
-    recherche.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
-
+    expect(fixture.nativeElement.querySelector('.catalogue-hero')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#catalogue-search')).toBeNull();
+    expect(fixture.nativeElement.textContent).not.toContain('Trouvez la bonne');
     expect(fixture.nativeElement.textContent).toContain('FLG1500A098');
-    expect(fixture.nativeElement.textContent).not.toContain('Aucune référence trouvée.');
     http.verify();
   });
 

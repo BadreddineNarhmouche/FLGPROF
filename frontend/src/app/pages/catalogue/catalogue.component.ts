@@ -138,10 +138,6 @@ export class CatalogueComponent {
     this.familleActive.set(famille);
   }
 
-  protected mettreAJourRecherche(event: Event): void {
-    this.recherche.set((event.target as HTMLInputElement).value);
-  }
-
   protected effacerRecherche(): void {
     this.recherche.set('');
   }

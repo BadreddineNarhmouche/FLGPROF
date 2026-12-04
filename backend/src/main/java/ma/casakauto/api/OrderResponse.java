@@ -3,6 +3,7 @@ package ma.casakauto.api;
 import ma.casakauto.entity.CustomerOrder;
 import ma.casakauto.entity.OrderItem;
 import ma.casakauto.entity.OrderStatus;
+import ma.casakauto.entity.PaymentMethod;
 
 import java.time.Instant;
 import java.util.List;
@@ -14,6 +15,7 @@ public record OrderResponse(
         String customerEmail,
         String telephone,
         String adresseLivraison,
+        PaymentMethod modePaiement,
         OrderStatus status,
         Instant createdAt,
         List<ArticleResponse> articles
@@ -26,6 +28,7 @@ public record OrderResponse(
                 commande.getAccount().getEmail(),
                 commande.getTelephone(),
                 commande.getAdresseLivraison(),
+                commande.getModePaiement(),
                 commande.getStatus(),
                 commande.getCreatedAt(),
                 commande.getArticles().stream().map(ArticleResponse::depuis).toList()

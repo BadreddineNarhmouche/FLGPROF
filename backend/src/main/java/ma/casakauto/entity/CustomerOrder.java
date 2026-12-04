@@ -29,6 +29,10 @@ public class CustomerOrder extends BaseEntity {
     private String adresseLivraison;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "payment_method", length = 16)
+    private PaymentMethod modePaiement;
+
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private OrderStatus status = OrderStatus.NEW;
 
@@ -41,6 +45,8 @@ public class CustomerOrder extends BaseEntity {
     public void setTelephone(String telephone) { this.telephone = telephone; }
     public String getAdresseLivraison() { return adresseLivraison; }
     public void setAdresseLivraison(String adresseLivraison) { this.adresseLivraison = adresseLivraison; }
+    public PaymentMethod getModePaiement() { return modePaiement; }
+    public void setModePaiement(PaymentMethod modePaiement) { this.modePaiement = modePaiement; }
     public OrderStatus getStatus() { return status; }
     public List<OrderItem> getArticles() { return articles; }
 

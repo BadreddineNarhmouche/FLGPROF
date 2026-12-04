@@ -49,9 +49,12 @@ Routes disponibles :
 - `GET /casak-auto-api/api/accounts` — lister les comptes (administrateur seulement) ;
 - `POST /casak-auto-api/api/accounts` — créer un compte client (administrateur seulement) ;
 - `POST /casak-auto-api/api/orders` — envoyer une demande de commande (client connecté) ;
-- `GET /casak-auto-api/api/orders` — consulter les commandes reçues (administrateur seulement).
+- `GET /casak-auto-api/api/orders` — consulter les commandes reçues (administrateur seulement) ;
+- `GET /casak-auto-api/api/orders/mine` — consulter l'historique du client connecté.
 
 La migration `V4__commandes_clients.sql` ajoute les commandes et leurs lignes au schéma. Les demandes contiennent les références, les quantités, le téléphone et l'adresse de livraison; aucun paiement en ligne ni prix n'est traité. Le prix et la disponibilité sont à confirmer par CASAK AUTO. Appliquez la migration V4 sur la base de production avec Flyway avant de déployer le backend.
+
+La migration `V5__mode_paiement_commande.sql` enregistre le mode de paiement souhaité (chèque ou espèces) sur les nouvelles commandes. Ce choix est une préférence, pas une confirmation de paiement. Appliquez V5 avant de déployer la version du backend qui expose ce champ.
 
 ## Datasource WildFly
 
