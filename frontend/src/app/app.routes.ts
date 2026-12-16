@@ -5,12 +5,14 @@ import { ComptesComponent } from './pages/comptes/comptes.component';
 import { PanierComponent } from './pages/panier/panier.component';
 import { CommandesComponent } from './pages/commandes/commandes.component';
 import { HistoriqueComponent } from './pages/historique/historique.component';
+import { ActivationComponent } from './pages/activation/activation.component';
 import { adminGuard } from './core/auth/admin.guard';
 import { customerGuard } from './core/auth/customer.guard';
 import { authGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   { path: 'connexion', component: ConnexionComponent, title: 'Connexion | CASAK AUTO' },
+  { path: 'activation', component: ActivationComponent, title: 'Activation du compte | CASAK AUTO' },
   {
     path: '',
     canActivateChild: [authGuard],

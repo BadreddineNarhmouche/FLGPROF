@@ -13,11 +13,29 @@
       @if (session.role === 'ADMIN') {
         <a class="account-admin-link" routerLink="/admin/comptes">Gérer les comptes</a>
       }
+      <h2 class="password-heading">Mot de passe</h2>
+      <p class="intro">Vous pouvez en définir un maintenant ou le faire plus tard depuis « Mon compte ».</p>
+      <form id="set-password-form" [formGroup]="formulaireMotDePasse" (ngSubmit)="definirMotDePasse()" novalidate>
+        <div class="field">
+          <label for="new-password">Nouveau mot de passe</label>
+          <input id="new-password" type="password" formControlName="motDePasse" autocomplete="new-password">
+          @if (formulaireMotDePasse.controls.motDePasse.invalid && formulaireMotDePasse.controls.motDePasse.touched) {
+            <small>Le mot de passe doit contenir de 12 à 128 caractères.</small>
+          }
+        </div>
+        <div class="field">
+          <label for="confirm-password">Confirmer le mot de passe</label>
+          <input id="confirm-password" type="password" formControlName="confirmation" autocomplete="new-password">
+        </div>
+        <button class="primary-button" type="submit" [disabled]="envoiMotDePasse()">
+          {{ envoiMotDePasse() ? 'Enregistrement…' : 'Définir mon mot de passe' }}
+        </button>
+      </form>
       <button class="primary-button" type="button" (click)="deconnecter()">Se déconnecter</button>
     } @else {
       <p class="eyebrow">ESPACE CLIENT</p>
       <h1 id="auth-title">Connexion</h1>
-      <p class="intro">Les comptes sont créés par l’administrateur CASAK AUTO. Connectez-vous avec les identifiants qui vous ont été fournis.</p>
+      <p class="intro">Les comptes sont créés par l’administrateur CASAK AUTO. Après activation, connectez-vous avec votre adresse e-mail et le mot de passe défini dans « Mon compte ».</p>
 
       <form [formGroup]="formulaireConnexion" (ngSubmit)="connecter()" novalidate>
         <div class="field">

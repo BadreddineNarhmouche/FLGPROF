@@ -1,0 +1,27 @@
+<header class="activation-header">
+  <a routerLink="/connexion" aria-label="Retour à la connexion">
+    <img src="/images/brand/flg-pro-filter-logo.png" alt="FLG PRO FILTER">
+  </a>
+</header>
+
+<main class="activation-page">
+  <section class="activation-card" aria-labelledby="activation-title">
+    @if (active()) {
+      <p class="eyebrow">COMPTE ACTIVÉ</p>
+      <h1 id="activation-title">Vous êtes connecté.</h1>
+      <p class="intro">Votre compte est activé et votre session est ouverte. Vous pourrez définir un mot de passe depuis « Mon compte ».</p>
+      <a class="primary-button" routerLink="/catalogue">Accéder au catalogue</a>
+      <a class="secondary-link" routerLink="/connexion">Définir mon mot de passe</a>
+    } @else {
+      <p class="eyebrow">ESPACE CLIENT</p>
+      <h1 id="activation-title">Activation du compte</h1>
+      @if (envoiEnCours()) {
+        <p class="intro">Activation en cours. Vous serez connecté automatiquement.</p>
+      } @else {
+        <p class="intro">Ouvrez le lien d’activation reçu par e-mail pour activer votre compte et vous connecter.</p>
+      }
+    }
+
+    @if (erreur()) { <p class="feedback error" role="alert">{{ erreur() }}</p> }
+  </section>
+</main>

@@ -47,6 +47,41 @@ public class AuthResource {
                 .build();
     }
 
+    @POST
+    @Path("/activate")
+    public Response activer(ActivationRequest demande) {
+        if (demande == null || demande.token() == null || demande.token().isBlank()
+                || demande.token().length() > 128) {
+            return reponseErreur(Response.Status.BAD_REQUEST,
+                    "Le lien d’activation est invalide.");
+        }
+        Optional<AuthenticatedSession> session = authService.activerCompte(demande.token());
+        if (session.isEmpty()) {
+            return reponseErreur(Response.Status.BAD_REQUEST,
+                    "Ce lien est invalide, expiré ou déjà utilisé. Demandez un nouveau lien à l’administrateur.");
+        }
+        AuthenticatedSession authentifie = session.get();
+        return Response.ok(AccountResponse.depuis(authentifie.account()))
+                .header("Set-Cookie", cookie(authentifie.token(), SESSION_MAX_AGE))
+                .build();
+    }
+
+    @POST
+    @Path("/password")
+    public Response definirMotDePasse(
+            @CookieParam(SESSION_COOKIE) String token,
+            PasswordUpdateRequest demande
+    ) {
+        if (demande == null || !motDePasseValide(demande.motDePasse())) {
+            return reponseErreur(Response.Status.BAD_REQUEST,
+                    "Le mot de passe doit contenir de 12 à 128 caractères.");
+        }
+        if (!authService.definirMotDePasse(token, demande.motDePasse())) {
+            return reponseErreur(Response.Status.UNAUTHORIZED, "Connexion requise.");
+        }
+        return Response.noContent().build();
+    }
+
     @GET
     @Path("/me")
     public Response compteActuel(@CookieParam(SESSION_COOKIE) String token) {
@@ -67,6 +102,10 @@ public class AuthResource {
     private boolean emailValide(String email) {
         return email != null && email.length() <= 254
                 && email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
+    }
+
+    private boolean motDePasseValide(String motDePasse) {
+        return motDePasse != null && motDePasse.length() >= 12 && motDePasse.length() <= 128;
     }
 
     private String cookie(String token, int maxAge) {

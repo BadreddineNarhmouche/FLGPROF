@@ -33,7 +33,8 @@ describe('adminGuard', () => {
       id: 'client-1',
       nom: 'Client',
       email: 'client@example.ma',
-      role: 'CUSTOMER'
+      role: 'CUSTOMER',
+      active: true
     });
     const resultat = await resultatPromise;
 
@@ -56,7 +57,8 @@ describe('adminGuard', () => {
       id: 'admin-1',
       nom: 'Admin',
       email: 'admin@example.ma',
-      role: 'ADMIN'
+      role: 'ADMIN',
+      active: true
     });
 
     await expect(resultatPromise).resolves.toBe(true);

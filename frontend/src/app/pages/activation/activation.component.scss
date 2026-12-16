@@ -1,0 +1,18 @@
+:host { display: block; min-height: 100vh; color: var(--ink); background: #f3f7fb; }
+.activation-header { display: flex; min-height: 86px; align-items: center; justify-content: center; padding: 1rem; background: white; box-shadow: 0 4px 18px #071a371c; }
+.activation-header img { display: block; width: 156px; height: 58px; object-fit: contain; }
+.activation-page { display: grid; min-height: calc(100vh - 86px); place-items: start center; padding: 3rem 1rem; }
+.activation-card { width: min(460px, 100%); padding: clamp(1.5rem, 5vw, 2.5rem); border: 1px solid #e1e8f0; border-radius: 10px; background: white; box-shadow: 0 16px 42px #071a3712; }
+.eyebrow { margin: 0 0 .65rem; color: var(--blue); font-size: .68rem; font-weight: 900; letter-spacing: .14em; }
+h1 { margin: 0; color: var(--navy); font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: -.05em; }
+.intro { margin: .8rem 0 1.5rem; color: #64748b; font-size: .9rem; line-height: 1.6; }
+.field { display: grid; gap: .4rem; margin: 1rem 0; }
+.field label { color: var(--navy); font-size: .78rem; font-weight: 800; }
+.field input { min-height: 46px; padding: .7rem .8rem; border: 1px solid #ccd7e4; border-radius: 5px; color: var(--ink); font: inherit; }
+.field input:focus { outline: 2px solid #3aa0e855; border-color: var(--blue); }
+.field small { color: #8e2323; font-size: .72rem; }
+.primary-button { display: flex; min-height: 48px; align-items: center; justify-content: center; width: 100%; margin-top: 1rem; padding: .8rem 1rem; border: 0; border-radius: 4px; background: var(--red); color: white; font: inherit; font-size: .76rem; font-weight: 900; letter-spacing: .04em; text-align: center; text-decoration: none; text-transform: uppercase; cursor: pointer; }
+.primary-button:disabled { opacity: .65; cursor: wait; }
+.secondary-link { display: block; margin-top: 1rem; color: var(--blue); font-size: .85rem; font-weight: 800; text-align: center; }
+.feedback { margin: 1rem 0 0; padding: .8rem; border-radius: 5px; font-size: .8rem; line-height: 1.5; }
+.feedback.error { color: #8e2323; background: #fff0ef; }

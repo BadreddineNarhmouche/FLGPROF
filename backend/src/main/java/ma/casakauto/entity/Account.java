@@ -6,6 +6,8 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 
+import java.time.Instant;
+
 @Entity
 @Table(name = "account")
 public class Account extends BaseEntity {
@@ -23,6 +25,9 @@ public class Account extends BaseEntity {
     @Column(nullable = false, length = 16)
     private AccountRole role;
 
+    @Column(name = "activated_at")
+    private Instant activatedAt;
+
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
     public String getEmail() { return email; }
@@ -31,4 +36,6 @@ public class Account extends BaseEntity {
     public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
     public AccountRole getRole() { return role; }
     public void setRole(AccountRole role) { this.role = role; }
+    public Instant getActivatedAt() { return activatedAt; }
+    public void setActivatedAt(Instant activatedAt) { this.activatedAt = activatedAt; }
 }

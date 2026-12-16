@@ -5,8 +5,11 @@
     <header class="page-heading">
       <p class="eyebrow">ADMINISTRATION</p>
       <h1>Gestion des comptes</h1>
-      <p>Créez les comptes clients et consultez les comptes existants. La création est réservée à l’administrateur.</p>
+      <p>Créez les comptes clients. Le lien envoyé par e-mail active le compte et connecte le client automatiquement; il pourra définir son mot de passe ensuite.</p>
     </header>
+
+    @if (erreur()) { <p class="feedback error" role="alert">{{ erreur() }}</p> }
+    @if (confirmation()) { <p class="feedback success" role="status">{{ confirmation() }}</p> }
 
     <div class="accounts-layout">
       <section class="panel create-panel" aria-labelledby="create-title">
@@ -27,17 +30,10 @@
               <small>Entrez une adresse e-mail valide.</small>
             }
           </div>
-          <div class="field">
-            <label for="account-password">Mot de passe temporaire</label>
-            <input id="account-password" type="password" formControlName="motDePasse" autocomplete="new-password">
-            <small>12 à 128 caractères. Communiquez-le au client par un canal privé.</small>
-          </div>
           <button class="primary-button" type="submit" [disabled]="creationEnCours()">
-            {{ creationEnCours() ? 'Création…' : 'Créer le compte client' }}
+            {{ creationEnCours() ? 'Création et envoi…' : 'Créer le compte et envoyer le lien' }}
           </button>
         </form>
-        @if (erreur()) { <p class="feedback error" role="alert">{{ erreur() }}</p> }
-        @if (confirmation()) { <p class="feedback success" role="status">{{ confirmation() }}</p> }
       </section>
 
       <section class="panel accounts-panel" aria-labelledby="accounts-title">
@@ -57,7 +53,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Nom</th><th>E-mail</th><th>Type</th></tr>
+                <tr><th>Nom</th><th>E-mail</th><th>Type</th><th>Activation</th><th>Action</th></tr>
               </thead>
               <tbody>
                 @for (compte of comptes(); track compte.id) {
@@ -65,6 +61,23 @@
                     <td>{{ compte.nom }}</td>
                     <td>{{ compte.email }}</td>
                     <td><span class="role-badge">{{ compte.role === 'ADMIN' ? 'Administrateur' : 'Client' }}</span></td>
+                    <td>{{ compte.active ? 'Actif' : 'En attente' }}</td>
+                    <td>
+                      @if (compte.role === 'CUSTOMER' && !compte.active) {
+                        <button class="resend-button" type="button" [disabled]="renvoiEnCours() === compte.id"
+                          (click)="renvoyerActivation(compte)">
+                          {{ renvoiEnCours() === compte.id ? 'Envoi…' : 'Renvoyer le lien' }}
+                        </button>
+                      }
+                      @if (compte.role === 'CUSTOMER') {
+                        <button class="delete-button" type="button"
+                          [disabled]="suppressionEnCours() === compte.id || renvoiEnCours() === compte.id"
+                          (click)="supprimerCompte(compte)">
+                          {{ suppressionEnCours() === compte.id ? 'Suppression…' : 'Supprimer' }}
+                        </button>
+                      }
+                      @if (compte.role !== 'CUSTOMER') { — }
+                    </td>
                   </tr>
                 }
               </tbody>
